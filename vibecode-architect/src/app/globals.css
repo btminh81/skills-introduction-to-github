@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+/* Kích hoạt lớp dark thủ công (class="dark" trên <html>), không phụ thuộc hệ điều hành. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  color-scheme: light;
+  --hl-comment: #6b7280;
+  --hl-keyword: #7c3aed;
+  --hl-string: #047857;
+  --hl-number: #b45309;
+  --hl-title: #1d4ed8;
+  --hl-attr: #0e7490;
+  --hl-meta: #be185d;
+}
+
+.dark {
+  color-scheme: dark;
+  --hl-comment: #6b7280;
+  --hl-keyword: #c4b5fd;
+  --hl-string: #6ee7b7;
+  --hl-number: #fcd34d;
+  --hl-title: #93c5fd;
+  --hl-attr: #67e8f9;
+  --hl-meta: #f9a8d4;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  @apply bg-zinc-50 text-zinc-900 antialiased dark:bg-zinc-950 dark:text-zinc-100;
+}
+
+/* Khối code: nền và tô màu cú pháp (rehype-highlight). */
+.md-body pre {
+  @apply overflow-x-auto rounded-lg border border-zinc-200 bg-zinc-100 p-4 text-[13px] leading-relaxed dark:border-zinc-800 dark:bg-zinc-900;
+}
+
+.md-body code {
+  @apply font-mono text-[0.85em];
+}
+
+.md-body :not(pre) > code {
+  @apply rounded bg-zinc-200/70 px-1.5 py-0.5 dark:bg-zinc-800;
+}
+
+.hljs-comment,
+.hljs-quote {
+  color: var(--hl-comment);
+  font-style: italic;
+}
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-literal,
+.hljs-section {
+  color: var(--hl-keyword);
+  font-weight: 600;
+}
+.hljs-string,
+.hljs-doctag,
+.hljs-regexp {
+  color: var(--hl-string);
+}
+.hljs-number,
+.hljs-symbol,
+.hljs-bullet {
+  color: var(--hl-number);
+}
+.hljs-title,
+.hljs-name,
+.hljs-function .hljs-title {
+  color: var(--hl-title);
+}
+.hljs-attr,
+.hljs-attribute,
+.hljs-property,
+.hljs-variable {
+  color: var(--hl-attr);
+}
+.hljs-meta,
+.hljs-built_in,
+.hljs-type {
+  color: var(--hl-meta);
+}
+
+/* Cây thư mục nên giữ khoảng trắng, không tự xuống dòng. */
+.md-body pre code.language-text,
+.md-body pre code.language-plaintext {
+  white-space: pre;
+}
+
+.md-body h1 {
+  @apply mb-4 mt-2 text-2xl font-semibold tracking-tight;
+}
+.md-body h2 {
+  @apply mb-3 mt-8 border-b border-zinc-200 pb-2 text-lg font-semibold dark:border-zinc-800;
+}
+.md-body h3 {
+  @apply mb-2 mt-6 text-base font-semibold;
+}
+.md-body p,
+.md-body li {
+  @apply leading-relaxed;
+}
+.md-body ul {
+  @apply my-3 list-disc space-y-1 pl-6;
+}
+.md-body ol {
+  @apply my-3 list-decimal space-y-1 pl-6;
+}
+.md-body blockquote {
+  @apply my-4 border-l-2 border-indigo-500 bg-indigo-50/60 px-4 py-2 text-zinc-700 dark:bg-indigo-500/10 dark:text-zinc-300;
+}
+.md-body table {
+  @apply my-4 w-full border-collapse text-sm;
+}
+.md-body th,
+.md-body td {
+  @apply border border-zinc-200 px-3 py-2 text-left align-top dark:border-zinc-800;
+}
+.md-body th {
+  @apply bg-zinc-100 font-semibold dark:bg-zinc-900;
+}
+.md-body a {
+  @apply text-indigo-600 underline underline-offset-2 dark:text-indigo-400;
+}
